@@ -1,0 +1,3 @@
+method: supervised_contrastive
+parameters:
+  temperature: 0.1

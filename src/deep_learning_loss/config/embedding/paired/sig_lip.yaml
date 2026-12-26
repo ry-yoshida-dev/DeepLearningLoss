@@ -1,0 +1,4 @@
+method: sig_lip
+parameters:
+  scale: 10.0
+  bias: -10.0

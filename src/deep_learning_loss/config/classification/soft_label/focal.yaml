@@ -1,0 +1,3 @@
+method: focal
+parameters:
+  gamma: 2.0

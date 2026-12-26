@@ -1,0 +1,3 @@
+method: huber
+parameters:
+  delta: 1.0

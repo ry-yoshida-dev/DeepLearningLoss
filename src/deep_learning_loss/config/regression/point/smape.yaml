@@ -1,0 +1,3 @@
+method: smape
+parameters:
+  epsilon: 1.0e-08

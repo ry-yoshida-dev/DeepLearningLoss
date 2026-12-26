@@ -1,0 +1,3 @@
+method: barlow_twins
+parameters:
+  redundancy_weight: 0.005

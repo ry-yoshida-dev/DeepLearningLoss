@@ -1,0 +1,4 @@
+method: gaussian_mixture
+parameters:
+  components: 3
+  minimum_scale: 1.0e-06

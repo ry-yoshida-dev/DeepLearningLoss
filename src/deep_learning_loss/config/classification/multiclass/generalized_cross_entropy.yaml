@@ -1,0 +1,3 @@
+method: generalized_cross_entropy
+parameters:
+  q: 0.7

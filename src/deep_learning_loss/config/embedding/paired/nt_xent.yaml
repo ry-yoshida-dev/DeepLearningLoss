@@ -1,0 +1,3 @@
+method: nt_xent
+parameters:
+  temperature: 0.5

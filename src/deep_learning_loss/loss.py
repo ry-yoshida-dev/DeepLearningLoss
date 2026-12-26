@@ -1,4 +1,8 @@
+from __future__ import annotations
+
 import inspect
+from enum import Enum
+from typing import ClassVar
 
 import torch
 from torch import Tensor
@@ -10,7 +14,36 @@ class Loss:
 
     Each family below it fixes what the loss compares (values, logits, embeddings, ...), so losses of one family are
     interchangeable.
+
+    A concrete loss of a family names its method in the class statement, such as
+    ``class HuberLoss(PointLoss, method=PointLossMethod.HUBER)``, which registers it so that the family's ``type_of``
+    finds the loss class of a method written in a config section.
     """
+
+    _types: ClassVar[dict[Enum, type[Loss]]] = {}
+
+    def __init_subclass__(cls, *, method: Enum | None = None, **kwargs: object) -> None:
+        """
+        Register a concrete loss under the method of its family.
+
+        Parameters
+        ----------
+        method : Enum | None
+            The method of the family's method enum; None for abstract families and losses outside a family.
+        **kwargs : object
+            Passed on to the parent classes.
+
+        Raises
+        ------
+        TypeError
+            If another loss is already registered under the method.
+        """
+        super().__init_subclass__(**kwargs)
+        if method is None:
+            return
+        if method in Loss._types:
+            raise TypeError(f"{method} already has the loss {Loss._types[method].__name__}")
+        Loss._types[method] = cls
 
     @classmethod
     def summarize(cls) -> str:
@@ -26,6 +59,12 @@ class Loss:
         if documentation is None:
             return cls.__name__
         return " ".join(documentation.split("\n\n")[0].split())
+
+    @staticmethod
+    def _registered_type(method: Enum) -> type[Loss]:
+        if method not in Loss._types:
+            raise LookupError(f"{method} has no registered loss")
+        return Loss._types[method]
 
     @staticmethod
     def _require_same_shape(first_name: str, first: Tensor, second_name: str, second: Tensor) -> None:

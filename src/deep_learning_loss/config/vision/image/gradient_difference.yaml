@@ -1,0 +1,3 @@
+method: gradient_difference
+parameters:
+  exponent: 1.0

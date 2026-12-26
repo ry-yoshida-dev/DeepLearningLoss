@@ -1,0 +1,3 @@
+method: jaccard
+parameters:
+  smoothing: 1.0

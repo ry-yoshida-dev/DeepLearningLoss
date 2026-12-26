@@ -2,33 +2,22 @@
 
 ## Overview
 
-DeepLearningLoss provides typed PyTorch loss functions, validated at construction and on every call, and tells you which losses suit a learning task. Losses are grouped into families by what they compare, so the losses of one family are interchangeable behind the same method.
+DeepLearningLoss provides typed PyTorch loss functions, validated at construction and on every call, and tells you which losses suit a learning task. Losses are grouped into families by what they compare, so the losses of one family are interchangeable behind the same method, and each family's config builds any of its losses from a method and its parameters written in a Hydra config section, with a YAML preset of every loss at its defaults.
 
-| Family | Compares | Typical tasks |
-| ------ | -------- | ------------- |
-| [Point](src/deep_learning_loss/regression/point_losses/README.md) | Predicted values with targets of the same shape | Regression, forecasting, reconstruction |
-| [Distribution](src/deep_learning_loss/regression/distribution_losses/README.md) | Predicted distribution parameters or quantiles with targets | Regression with uncertainty, counts, bounded values |
-| [Binary classification](src/deep_learning_loss/classification/binary_losses/README.md) | Logits with 0/1 (or soft) targets of the same shape | Binary and multi-label classification |
-| [Classification](src/deep_learning_loss/classification/multiclass_losses/README.md) | Class logits with class indices | Multiclass classification, per-pixel segmentation |
-| [Soft-label classification](src/deep_learning_loss/classification/soft_label_losses/README.md) | Class logits with target class probabilities | Mixup and CutMix, noisy or pseudo labels |
-| [Ordinal regression](src/deep_learning_loss/regression/ordinal_losses/README.md) | Threshold logits with ordered ranks | Ratings, grades, severity levels |
-| [Segmentation](src/deep_learning_loss/vision/segmentation_losses/README.md) | Class logits with a class map, by region | Semantic segmentation |
-| [Box regression](src/deep_learning_loss/vision/box_regression_losses/README.md) | Predicted with target bounding boxes, by overlap | Object detection |
-| [Image](src/deep_learning_loss/vision/image_losses/README.md) | Predicted with target images, by local structure | Image restoration, depth estimation |
-| [Sequence alignment](src/deep_learning_loss/classification/ctc_loss.py) | Frame logits with shorter label sequences | Speech and handwriting recognition |
-| [Distillation](src/deep_learning_loss/distillation_losses/README.md) | Student logits with teacher logits | Knowledge distillation |
-| [Paired embedding](src/deep_learning_loss/embedding/paired_losses/README.md) | Two batches of embeddings whose rows correspond | Self-supervised and cross-modal learning |
-| [Labeled embedding](src/deep_learning_loss/embedding/labeled_losses/README.md) | Embeddings with class labels | Metric learning, retrieval |
-| [Proxy embedding](src/deep_learning_loss/embedding/proxy_losses/README.md) | Embeddings with labels and learnable class proxies | Face recognition, retrieval |
-| [Ranking](src/deep_learning_loss/ranking_losses/README.md) | Item scores with graded relevance | Learning to rank |
-| [Latent prior](src/deep_learning_loss/generative/latent_kl_divergence_loss.py) | A Gaussian posterior with the standard normal prior | Variational autoencoders |
-| [Adversarial](src/deep_learning_loss/generative/adversarial_losses/README.md) | Discriminator scores of real and generated samples | GANs |
-| [Gradient penalty](src/deep_learning_loss/generative/gradient_penalties/README.md) | Discriminator input gradients with a target norm | GANs |
+| Domain | Families, each with its config | Typical tasks |
+| ------ | ------------------------------ | ------------- |
+| [Regression](src/deep_learning_loss/domains/regression/README.md) | Point, distribution, ordinal regression | Regression, forecasting, reconstruction, counts, ratings |
+| [Classification](src/deep_learning_loss/domains/classification/README.md) | Binary, multiclass, soft-label; `CTCLoss` for sequence alignment | Binary, multiclass and multi-label classification, transcription |
+| [Vision](src/deep_learning_loss/domains/vision/README.md) | Segmentation, box regression, image | Semantic segmentation, object detection, image restoration |
+| [Embedding](src/deep_learning_loss/domains/embedding/README.md) | Paired, labeled, proxy | Self-supervised and metric learning, retrieval, face recognition |
+| [Generative](src/deep_learning_loss/domains/generative/README.md) | Adversarial, gradient penalty; `LatentKLDivergenceLoss` for the VAE prior | GANs, variational autoencoders |
+| [Distillation](src/deep_learning_loss/domains/distillation/README.md) | Distillation | Knowledge distillation |
+| [Ranking](src/deep_learning_loss/domains/ranking/README.md) | Ranking | Learning to rank |
 
 ## Installation
 
 ```bash
-pip install .
+pip install deep-learning-loss --extra-index-url https://ry-yoshida-dev.github.io/python-index/simple/
 ```
 
 ## Usage
@@ -68,4 +57,17 @@ point_forecast = GaussianNLLLoss().compute_mean(parameters)
 
 target_boxes = torch.tensor([[10.0, 20.0, 50.0, 80.0], [0.0, 0.0, 30.0, 30.0]])  # (x_min, y_min, x_max, y_max)
 loss = GIoULoss().compute_masked(target_boxes + 5.0, target_boxes, is_included=torch.tensor([True, False]))
+```
+
+Build a loss from a config section, such as a preset copied from [config/](src/deep_learning_loss/config/README.md):
+
+```python
+from dictconfig_handler import DictConfigHandler
+from omegaconf import OmegaConf
+
+from deep_learning_loss import PointLossConfig, PointLossMethod
+
+cfg = OmegaConf.create({"loss": {"method": "huber", "parameters": {"delta": 0.5}}})
+loss = DictConfigHandler(cfg).build_dataclass(PointLossConfig, "loss").build()  # HuberLoss(delta=0.5)
+loss = PointLossConfig(PointLossMethod.PINBALL, {"level": 0.9}).build()
 ```

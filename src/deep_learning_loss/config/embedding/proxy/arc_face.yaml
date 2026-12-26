@@ -1,0 +1,4 @@
+method: arc_face
+parameters:
+  scale: 64.0
+  margin: 0.5

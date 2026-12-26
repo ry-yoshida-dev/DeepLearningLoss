@@ -1,0 +1,3 @@
+method: charbonnier
+parameters:
+  epsilon: 0.001

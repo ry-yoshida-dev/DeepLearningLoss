@@ -1,0 +1,3 @@
+method: dice
+parameters:
+  smoothing: 1.0

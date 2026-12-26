@@ -1,0 +1,3 @@
+method: negative_binomial
+parameters:
+  minimum_dispersion: 1.0e-06

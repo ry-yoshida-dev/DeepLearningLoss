@@ -1,0 +1,6 @@
+method: multi_similarity
+parameters:
+  positive_scale: 2.0
+  negative_scale: 50.0
+  threshold: 0.5
+  mining_margin: 0.1

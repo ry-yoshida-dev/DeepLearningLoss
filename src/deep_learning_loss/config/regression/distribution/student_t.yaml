@@ -1,0 +1,4 @@
+method: student_t
+parameters:
+  degrees_of_freedom: 3.0
+  minimum_scale: 1.0e-06

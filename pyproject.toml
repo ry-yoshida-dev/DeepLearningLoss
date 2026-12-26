@@ -18,6 +18,8 @@ classifiers = [
     "Operating System :: OS Independent",
 ]
 dependencies = [
+    "dataclass-initializer>=0.2.0",
+    "parameter-validator>=0.1.0",
     "torch>=2.8",
 ]
 
@@ -29,7 +31,7 @@ Homepage = "https://github.com/ry-yoshida-dev/DeepLearningLoss"
 where = ["src"]
 
 [tool.setuptools.package-data]
-deep_learning_loss = ["py.typed"]
+deep_learning_loss = ["py.typed", "config/*/*.yaml", "config/*/*/*.yaml"]
 
 [tool.pyright]
 include = ["src", "tests"]
@@ -52,6 +54,7 @@ filterwarnings = ["error"]
 [dependency-groups]
 dev = [
     "basedpyright",
+    "dictconfig-handler>=0.2.0",
     "mypy",
     "numpy>=2.5.4",
     "pytest",
@@ -75,3 +78,13 @@ convention = "numpy"
 
 [tool.uv]
 exclude-newer = "7 days"
+exclude-newer-package = {dataclass-initializer = false, dictconfig-handler = false, parameter-validator = false}
+
+[[tool.uv.index]]
+name = "ry-yoshida-dev"
+url = "https://ry-yoshida-dev.github.io/python-index/simple/"
+
+[tool.uv.sources]
+dataclass-initializer = {index = "ry-yoshida-dev"}
+dictconfig-handler = {index = "ry-yoshida-dev"}
+parameter-validator = {index = "ry-yoshida-dev"}

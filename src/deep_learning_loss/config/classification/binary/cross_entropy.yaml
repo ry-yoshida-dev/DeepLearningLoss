@@ -1,0 +1,3 @@
+method: cross_entropy
+parameters:
+  positive_weight: 1.0

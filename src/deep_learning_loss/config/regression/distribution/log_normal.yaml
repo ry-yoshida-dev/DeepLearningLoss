@@ -1,0 +1,3 @@
+method: log_normal
+parameters:
+  minimum_scale: 1.0e-06

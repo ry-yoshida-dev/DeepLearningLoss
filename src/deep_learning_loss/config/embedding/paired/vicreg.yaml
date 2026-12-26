@@ -1,0 +1,5 @@
+method: vicreg
+parameters:
+  invariance_weight: 25.0
+  variance_weight: 25.0
+  covariance_weight: 1.0

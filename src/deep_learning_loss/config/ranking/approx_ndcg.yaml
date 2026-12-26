@@ -1,0 +1,3 @@
+method: approx_ndcg
+parameters:
+  temperature: 1.0

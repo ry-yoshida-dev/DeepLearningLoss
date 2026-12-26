@@ -1,0 +1,3 @@
+method: reverse_kl_divergence
+parameters:
+  temperature: 1.0

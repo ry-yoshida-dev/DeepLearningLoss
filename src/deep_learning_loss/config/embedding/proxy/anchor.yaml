@@ -1,0 +1,4 @@
+method: anchor
+parameters:
+  margin: 0.1
+  alpha: 32.0

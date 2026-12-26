@@ -1,0 +1,3 @@
+method: jensen_shannon_divergence
+parameters:
+  temperature: 1.0

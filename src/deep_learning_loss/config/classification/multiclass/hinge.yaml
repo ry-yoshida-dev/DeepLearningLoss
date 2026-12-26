@@ -1,0 +1,3 @@
+method: hinge
+parameters:
+  margin: 1.0

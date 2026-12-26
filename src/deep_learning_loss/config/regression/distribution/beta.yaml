@@ -1,0 +1,3 @@
+method: beta
+parameters:
+  minimum_concentration: 1.0e-06

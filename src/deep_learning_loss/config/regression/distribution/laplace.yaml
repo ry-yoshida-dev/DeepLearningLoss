@@ -1,0 +1,3 @@
+method: laplace
+parameters:
+  minimum_scale: 1.0e-06
