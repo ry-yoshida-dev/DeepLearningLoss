@@ -3,6 +3,7 @@ from typing import override
 
 import torch
 import torch.nn.functional as functional
+from parameter_validator import ParameterValidator
 from torch import Tensor
 
 from ..loss import PairedEmbeddingLoss
@@ -37,6 +38,11 @@ class VICRegLoss(PairedEmbeddingLoss, method=PairedEmbeddingLossMethod.VICREG):
     covariance_weight: float = 1.0
 
     def __post_init__(self) -> None:
+        ParameterValidator.require_finite_numbers(
+            invariance_weight=self.invariance_weight,
+            variance_weight=self.variance_weight,
+            covariance_weight=self.covariance_weight,
+        )
         if min(self.invariance_weight, self.variance_weight, self.covariance_weight) < 0.0:
             raise ValueError(
                 "weights must be non-negative, got "

@@ -3,6 +3,7 @@ from typing import override
 
 import torch
 import torch.nn.functional as functional
+from parameter_validator import ParameterValidator
 from torch import Tensor
 
 from ..loss import LabeledEmbeddingLoss
@@ -43,6 +44,12 @@ class MultiSimilarityLoss(LabeledEmbeddingLoss, method=LabeledEmbeddingLossMetho
     mining_margin: float = 0.1
 
     def __post_init__(self) -> None:
+        ParameterValidator.require_finite_numbers(
+            positive_scale=self.positive_scale,
+            negative_scale=self.negative_scale,
+            threshold=self.threshold,
+            mining_margin=self.mining_margin,
+        )
         if self.positive_scale <= 0.0 or self.negative_scale <= 0.0:
             raise ValueError(f"scales must be positive, got {self.positive_scale} and {self.negative_scale}")
         if self.mining_margin < 0.0:

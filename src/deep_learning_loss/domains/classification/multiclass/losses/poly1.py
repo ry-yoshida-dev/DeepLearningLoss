@@ -2,6 +2,7 @@ from dataclasses import dataclass
 from typing import override
 
 import torch.nn.functional as functional
+from parameter_validator import ParameterValidator
 from torch import Tensor
 
 from ..loss import ClassificationLoss
@@ -30,6 +31,7 @@ class Poly1Loss(ClassificationLoss, method=ClassificationLossMethod.POLY1):
     epsilon: float = 1.0
 
     def __post_init__(self) -> None:
+        ParameterValidator.require_finite_numbers(epsilon=self.epsilon)
         if self.epsilon < -1.0:
             raise ValueError(f"epsilon must be at least -1, got {self.epsilon}")
 

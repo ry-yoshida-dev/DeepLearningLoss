@@ -2,6 +2,7 @@ from dataclasses import dataclass
 from typing import override
 
 import torch.nn.functional as functional
+from parameter_validator import ParameterValidator
 from torch import Tensor
 
 from ..loss import SoftLabelClassificationLoss
@@ -30,6 +31,7 @@ class SoftLabelFocalLoss(SoftLabelClassificationLoss, method=SoftLabelClassifica
     gamma: float = 2.0
 
     def __post_init__(self) -> None:
+        ParameterValidator.require_finite_numbers(gamma=self.gamma)
         if self.gamma < 0.0:
             raise ValueError(f"gamma must be non-negative, got {self.gamma}")
 

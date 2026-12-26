@@ -2,6 +2,7 @@ from dataclasses import dataclass
 from typing import override
 
 import torch
+from parameter_validator import ParameterValidator
 from torch import Tensor
 
 from ..loss import PairedEmbeddingLoss
@@ -30,6 +31,7 @@ class BarlowTwinsLoss(PairedEmbeddingLoss, method=PairedEmbeddingLossMethod.BARL
     redundancy_weight: float = 5e-3
 
     def __post_init__(self) -> None:
+        ParameterValidator.require_finite_numbers(redundancy_weight=self.redundancy_weight)
         if self.redundancy_weight < 0.0:
             raise ValueError(f"redundancy_weight must be non-negative, got {self.redundancy_weight}")
 

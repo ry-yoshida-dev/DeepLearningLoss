@@ -2,6 +2,7 @@ from dataclasses import dataclass
 from typing import override
 
 import torch
+from parameter_validator import ParameterValidator
 from torch import Tensor
 
 from ..loss import RankingLoss
@@ -33,6 +34,7 @@ class ApproxNDCGLoss(RankingLoss, method=RankingLossMethod.APPROX_NDCG):
     temperature: float = 1.0
 
     def __post_init__(self) -> None:
+        ParameterValidator.require_finite_numbers(temperature=self.temperature)
         if self.temperature <= 0.0:
             raise ValueError(f"temperature must be positive, got {self.temperature}")
 

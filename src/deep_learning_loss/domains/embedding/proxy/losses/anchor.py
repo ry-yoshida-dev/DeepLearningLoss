@@ -3,6 +3,7 @@ from typing import override
 
 import torch
 import torch.nn.functional as functional
+from parameter_validator import ParameterValidator
 from torch import Tensor
 
 from ..loss import ProxyEmbeddingLoss
@@ -35,6 +36,7 @@ class ProxyAnchorLoss(ProxyEmbeddingLoss, method=ProxyEmbeddingLossMethod.ANCHOR
     alpha: float = 32.0
 
     def __post_init__(self) -> None:
+        ParameterValidator.require_finite_numbers(margin=self.margin, alpha=self.alpha)
         if self.margin < 0.0:
             raise ValueError(f"margin must be non-negative, got {self.margin}")
         if self.alpha <= 0.0:

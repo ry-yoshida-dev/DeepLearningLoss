@@ -2,6 +2,7 @@ from dataclasses import dataclass
 from typing import override
 
 import torch
+from parameter_validator import ParameterValidator
 from torch import Tensor
 
 from ..loss import DistributionLoss
@@ -36,10 +37,12 @@ class QuantileLoss(DistributionLoss, method=DistributionLossMethod.QUANTILE):
     levels: tuple[float, ...] = (0.1, 0.5, 0.9)
 
     def __post_init__(self) -> None:
+        ParameterValidator.require_instances(tuple, levels=self.levels)
         if not self.levels:
             raise ValueError("levels must not be empty")
-        if not all(0.0 < level < 1.0 for level in self.levels):
-            raise ValueError(f"levels must be in (0, 1), got {self.levels}")
+        ParameterValidator.require_open_unit_interval(
+            **{f"levels[{index}]": level for index, level in enumerate(self.levels)}
+        )
         if any(lower >= upper for lower, upper in zip(self.levels, self.levels[1:], strict=False)):
             raise ValueError(f"levels must be strictly increasing, got {self.levels}")
 

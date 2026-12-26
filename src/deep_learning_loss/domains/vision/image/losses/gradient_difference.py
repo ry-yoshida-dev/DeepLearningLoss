@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 from typing import override
 
+from parameter_validator import ParameterValidator
 from torch import Tensor
 
 from ..loss import ImageLoss
@@ -30,6 +31,7 @@ class GradientDifferenceLoss(ImageLoss, method=ImageLossMethod.GRADIENT_DIFFEREN
     exponent: float = 1.0
 
     def __post_init__(self) -> None:
+        ParameterValidator.require_finite_numbers(exponent=self.exponent)
         if self.exponent <= 0.0:
             raise ValueError(f"exponent must be positive, got {self.exponent}")
 

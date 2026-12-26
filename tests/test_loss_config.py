@@ -15,6 +15,7 @@ from deep_learning_loss import (
     PointLoss,
     PointLossConfig,
     PointLossMethod,
+    QuantileLoss,
 )
 
 
@@ -75,6 +76,15 @@ def test_a_method_registers_only_one_loss() -> None:
 
         class _DuplicateLoss(PointLoss, method=PointLossMethod.MSE):  # pyright: ignore[reportUnusedClass]
             pass
+
+
+def test_parameters_of_the_wrong_type_are_rejected() -> None:
+    with pytest.raises(TypeError, match="delta"):
+        HuberLoss(delta="1.0")  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
+    with pytest.raises(TypeError, match="levels"):
+        QuantileLoss(levels=[0.5])  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
+    with pytest.raises(ValueError, match=r"levels\[1\]"):
+        QuantileLoss(levels=(0.5, 1.0))
 
 
 class _UnregisteredMethod(Enum):

@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 from typing import override
 
+from parameter_validator import ParameterValidator
 from torch import Tensor
 
 from ..loss import SegmentationLoss
@@ -30,6 +31,7 @@ class DiceLoss(SegmentationLoss, method=SegmentationLossMethod.DICE):
     smoothing: float = 1.0
 
     def __post_init__(self) -> None:
+        ParameterValidator.require_finite_numbers(smoothing=self.smoothing)
         self._require_valid_smoothing(self.smoothing)
 
     @override

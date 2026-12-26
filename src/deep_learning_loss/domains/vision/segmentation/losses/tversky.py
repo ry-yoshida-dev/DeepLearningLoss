@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 from typing import override
 
+from parameter_validator import ParameterValidator
 from torch import Tensor
 
 from ..loss import SegmentationLoss
@@ -36,6 +37,7 @@ class TverskyLoss(SegmentationLoss, method=SegmentationLossMethod.TVERSKY):
     beta: float = 0.7
 
     def __post_init__(self) -> None:
+        ParameterValidator.require_finite_numbers(smoothing=self.smoothing, alpha=self.alpha, beta=self.beta)
         self._require_valid_smoothing(self.smoothing)
         if self.alpha < 0.0 or self.beta < 0.0 or self.alpha + self.beta == 0.0:
             raise ValueError(f"alpha and beta must be non-negative and not both zero, got {self.alpha} and {self.beta}")

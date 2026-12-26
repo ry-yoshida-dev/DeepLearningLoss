@@ -3,6 +3,7 @@ from typing import override
 
 import torch
 import torch.nn.functional as functional
+from parameter_validator import ParameterValidator
 from torch import Tensor
 
 from ..loss import PairedEmbeddingLoss
@@ -35,6 +36,7 @@ class SigLIPLoss(PairedEmbeddingLoss, method=PairedEmbeddingLossMethod.SIG_LIP):
     bias: float = -10.0
 
     def __post_init__(self) -> None:
+        ParameterValidator.require_finite_numbers(scale=self.scale, bias=self.bias)
         if self.scale <= 0.0:
             raise ValueError(f"scale must be positive, got {self.scale}")
 

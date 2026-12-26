@@ -4,6 +4,7 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass
 
 import torch.nn.functional as functional
+from parameter_validator import ParameterValidator
 from torch import Tensor
 
 from ...loss import Loss
@@ -33,6 +34,7 @@ class DistillationLoss(Loss, ABC):
     temperature: float = 1.0
 
     def __post_init__(self) -> None:
+        ParameterValidator.require_finite_numbers(temperature=self.temperature)
         if self.temperature <= 0.0:
             raise ValueError(f"temperature must be positive, got {self.temperature}")
 

@@ -2,6 +2,7 @@ from dataclasses import dataclass
 from typing import override
 
 import torch
+from parameter_validator import ParameterValidator
 from torch import Tensor
 
 from ..loss import ClassificationLoss
@@ -30,6 +31,7 @@ class MulticlassHingeLoss(ClassificationLoss, method=ClassificationLossMethod.HI
     margin: float = 1.0
 
     def __post_init__(self) -> None:
+        ParameterValidator.require_finite_numbers(margin=self.margin)
         if self.margin <= 0.0:
             raise ValueError(f"margin must be positive, got {self.margin}")
 

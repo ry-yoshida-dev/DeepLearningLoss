@@ -4,6 +4,7 @@ from typing import override
 
 import torch
 import torch.nn.functional as functional
+from parameter_validator import ParameterValidator
 from torch import Tensor
 
 from ..loss import ProxyEmbeddingLoss
@@ -35,6 +36,7 @@ class ArcFaceLoss(ProxyEmbeddingLoss, method=ProxyEmbeddingLossMethod.ARC_FACE):
     margin: float = 0.5
 
     def __post_init__(self) -> None:
+        ParameterValidator.require_finite_numbers(scale=self.scale, margin=self.margin)
         if self.scale <= 0.0:
             raise ValueError(f"scale must be positive, got {self.scale}")
         if not 0.0 <= self.margin < math.pi / 2.0:

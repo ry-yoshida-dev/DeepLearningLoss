@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from typing import override
 
 import torch.nn.functional as functional
+from parameter_validator import ParameterValidator
 from torch import Tensor
 
 from ..loss import DistributionLoss
@@ -34,6 +35,7 @@ class GaussianNLLLoss(DistributionLoss, method=DistributionLossMethod.GAUSSIAN):
     minimum_scale: float = 1e-6
 
     def __post_init__(self) -> None:
+        ParameterValidator.require_finite_numbers(minimum_scale=self.minimum_scale)
         if self.minimum_scale <= 0.0:
             raise ValueError(f"minimum_scale must be positive, got {self.minimum_scale}")
 

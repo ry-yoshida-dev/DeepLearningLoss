@@ -2,6 +2,7 @@ from dataclasses import dataclass
 from typing import override
 
 import torch.nn.functional as functional
+from parameter_validator import ParameterValidator
 from torch import Tensor
 
 from ..loss import ClassificationLoss
@@ -30,6 +31,7 @@ class GeneralizedCrossEntropyLoss(ClassificationLoss, method=ClassificationLossM
     q: float = 0.7
 
     def __post_init__(self) -> None:
+        ParameterValidator.require_finite_numbers(q=self.q)
         if not 0.0 < self.q <= 1.0:
             raise ValueError(f"q must be in (0, 1], got {self.q}")
 

@@ -3,6 +3,7 @@ from typing import override
 
 import torch
 import torch.nn.functional as functional
+from parameter_validator import ParameterValidator
 from torch import Tensor
 
 from ..loss import ImageLoss
@@ -38,6 +39,8 @@ class SSIMLoss(ImageLoss, method=ImageLossMethod.SSIM):
     window_sigma: float = 1.5
 
     def __post_init__(self) -> None:
+        ParameterValidator.require_finite_numbers(data_range=self.data_range, window_sigma=self.window_sigma)
+        ParameterValidator.require_integers(window_size=self.window_size)
         if self.data_range <= 0.0:
             raise ValueError(f"data_range must be positive, got {self.data_range}")
         if self.window_size < 3 or self.window_size % 2 == 0:

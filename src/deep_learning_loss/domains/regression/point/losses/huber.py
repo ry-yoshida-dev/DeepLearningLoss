@@ -2,6 +2,7 @@ from dataclasses import dataclass
 from typing import override
 
 import torch.nn.functional as functional
+from parameter_validator import ParameterValidator
 from torch import Tensor
 
 from ..loss import PointLoss
@@ -29,6 +30,7 @@ class HuberLoss(PointLoss, method=PointLossMethod.HUBER):
     delta: float = 1.0
 
     def __post_init__(self) -> None:
+        ParameterValidator.require_finite_numbers(delta=self.delta)
         if self.delta <= 0.0:
             raise ValueError(f"delta must be positive, got {self.delta}")
 

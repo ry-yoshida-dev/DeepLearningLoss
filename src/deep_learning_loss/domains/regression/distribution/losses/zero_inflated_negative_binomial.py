@@ -2,6 +2,7 @@ from dataclasses import dataclass
 from typing import override
 
 import torch
+from parameter_validator import ParameterValidator
 from torch import Tensor
 
 from ..loss import DistributionLoss
@@ -37,6 +38,7 @@ class ZeroInflatedNegativeBinomialNLLLoss(
     minimum_dispersion: float = 1e-6
 
     def __post_init__(self) -> None:
+        ParameterValidator.require_finite_numbers(minimum_dispersion=self.minimum_dispersion)
         if self.minimum_dispersion <= 0.0:
             raise ValueError(f"minimum_dispersion must be positive, got {self.minimum_dispersion}")
 

@@ -3,6 +3,7 @@ from typing import override
 
 import torch
 import torch.nn.functional as functional
+from parameter_validator import ParameterValidator
 from torch import Tensor
 
 from ..loss import DistributionLoss
@@ -34,6 +35,7 @@ class GammaNLLLoss(DistributionLoss, method=DistributionLossMethod.GAMMA):
     minimum_shape: float = 1e-6
 
     def __post_init__(self) -> None:
+        ParameterValidator.require_finite_numbers(minimum_shape=self.minimum_shape)
         if self.minimum_shape <= 0.0:
             raise ValueError(f"minimum_shape must be positive, got {self.minimum_shape}")
 

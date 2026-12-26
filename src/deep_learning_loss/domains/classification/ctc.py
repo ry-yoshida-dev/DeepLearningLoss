@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 
 import torch.nn.functional as functional
+from parameter_validator import ParameterValidator
 from torch import Tensor
 
 from ...loss import Loss
@@ -33,6 +34,8 @@ class CTCLoss(Loss):
     is_infinity_zeroed: bool = True
 
     def __post_init__(self) -> None:
+        ParameterValidator.require_integers(blank=self.blank)
+        ParameterValidator.require_booleans(is_infinity_zeroed=self.is_infinity_zeroed)
         if self.blank < 0:
             raise ValueError(f"blank must be non-negative, got {self.blank}")
 

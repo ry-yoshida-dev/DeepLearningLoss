@@ -2,6 +2,7 @@ from dataclasses import dataclass
 from typing import override
 
 import torch
+from parameter_validator import ParameterValidator
 from torch import Tensor
 
 from ..loss import PointLoss
@@ -32,8 +33,7 @@ class PinballLoss(PointLoss, method=PointLossMethod.PINBALL):
     level: float = 0.5
 
     def __post_init__(self) -> None:
-        if not 0.0 < self.level < 1.0:
-            raise ValueError(f"level must be in (0, 1), got {self.level}")
+        ParameterValidator.require_open_unit_interval(level=self.level)
 
     @override
     def _compute_elementwise(self, predictions: Tensor, targets: Tensor) -> Tensor:

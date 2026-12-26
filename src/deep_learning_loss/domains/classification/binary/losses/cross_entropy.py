@@ -2,6 +2,7 @@ from dataclasses import dataclass
 from typing import override
 
 import torch.nn.functional as functional
+from parameter_validator import ParameterValidator
 from torch import Tensor
 
 from ..loss import BinaryClassificationLoss
@@ -29,6 +30,7 @@ class BinaryCrossEntropyLoss(BinaryClassificationLoss, method=BinaryClassificati
     positive_weight: float = 1.0
 
     def __post_init__(self) -> None:
+        ParameterValidator.require_finite_numbers(positive_weight=self.positive_weight)
         if self.positive_weight <= 0.0:
             raise ValueError(f"positive_weight must be positive, got {self.positive_weight}")
 

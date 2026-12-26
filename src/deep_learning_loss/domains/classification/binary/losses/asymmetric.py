@@ -3,6 +3,7 @@ from typing import override
 
 import torch
 import torch.nn.functional as functional
+from parameter_validator import ParameterValidator
 from torch import Tensor
 
 from ..loss import BinaryClassificationLoss
@@ -37,6 +38,9 @@ class AsymmetricLoss(BinaryClassificationLoss, method=BinaryClassificationLossMe
     clip: float = 0.05
 
     def __post_init__(self) -> None:
+        ParameterValidator.require_finite_numbers(
+            gamma_positive=self.gamma_positive, gamma_negative=self.gamma_negative, clip=self.clip
+        )
         if self.gamma_positive < 0.0 or self.gamma_negative < 0.0:
             raise ValueError(f"gammas must be non-negative, got {self.gamma_positive} and {self.gamma_negative}")
         if not 0.0 <= self.clip < 1.0:

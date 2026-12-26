@@ -2,6 +2,7 @@ from dataclasses import dataclass
 from typing import override
 
 import torch.nn.functional as functional
+from parameter_validator import ParameterValidator
 from torch import Tensor
 
 from ..loss import ProxyEmbeddingLoss
@@ -33,6 +34,7 @@ class CosFaceLoss(ProxyEmbeddingLoss, method=ProxyEmbeddingLossMethod.COS_FACE):
     margin: float = 0.35
 
     def __post_init__(self) -> None:
+        ParameterValidator.require_finite_numbers(scale=self.scale, margin=self.margin)
         if self.scale <= 0.0:
             raise ValueError(f"scale must be positive, got {self.scale}")
         if self.margin < 0.0:

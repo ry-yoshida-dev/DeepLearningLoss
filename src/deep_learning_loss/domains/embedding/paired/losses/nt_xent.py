@@ -3,6 +3,7 @@ from typing import override
 
 import torch
 import torch.nn.functional as functional
+from parameter_validator import ParameterValidator
 from torch import Tensor
 
 from ..loss import PairedEmbeddingLoss
@@ -31,6 +32,7 @@ class NTXentLoss(PairedEmbeddingLoss, method=PairedEmbeddingLossMethod.NT_XENT):
     temperature: float = 0.5
 
     def __post_init__(self) -> None:
+        ParameterValidator.require_finite_numbers(temperature=self.temperature)
         if self.temperature <= 0.0:
             raise ValueError(f"temperature must be positive, got {self.temperature}")
 

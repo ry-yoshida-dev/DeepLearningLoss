@@ -4,6 +4,7 @@ from typing import override
 
 import torch
 import torch.nn.functional as functional
+from parameter_validator import ParameterValidator
 from torch import Tensor
 
 from ..loss import DistributionLoss
@@ -38,6 +39,9 @@ class StudentTNLLLoss(DistributionLoss, method=DistributionLossMethod.STUDENT_T)
     minimum_scale: float = 1e-6
 
     def __post_init__(self) -> None:
+        ParameterValidator.require_finite_numbers(
+            degrees_of_freedom=self.degrees_of_freedom, minimum_scale=self.minimum_scale
+        )
         if self.degrees_of_freedom <= 1.0:
             raise ValueError(f"degrees_of_freedom must be above 1, got {self.degrees_of_freedom}")
         if self.minimum_scale <= 0.0:

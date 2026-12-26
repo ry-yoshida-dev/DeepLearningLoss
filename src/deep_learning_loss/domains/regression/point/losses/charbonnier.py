@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 from typing import override
 
+from parameter_validator import ParameterValidator
 from torch import Tensor
 
 from ..loss import PointLoss
@@ -29,6 +30,7 @@ class CharbonnierLoss(PointLoss, method=PointLossMethod.CHARBONNIER):
     epsilon: float = 1e-3
 
     def __post_init__(self) -> None:
+        ParameterValidator.require_finite_numbers(epsilon=self.epsilon)
         if self.epsilon <= 0.0:
             raise ValueError(f"epsilon must be positive, got {self.epsilon}")
 

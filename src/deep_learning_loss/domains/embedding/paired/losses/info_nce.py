@@ -3,6 +3,7 @@ from typing import override
 
 import torch
 import torch.nn.functional as functional
+from parameter_validator import ParameterValidator
 from torch import Tensor
 
 from ..loss import PairedEmbeddingLoss
@@ -34,6 +35,8 @@ class InfoNCELoss(PairedEmbeddingLoss, method=PairedEmbeddingLossMethod.INFO_NCE
     is_symmetric: bool = True
 
     def __post_init__(self) -> None:
+        ParameterValidator.require_finite_numbers(temperature=self.temperature)
+        ParameterValidator.require_booleans(is_symmetric=self.is_symmetric)
         if self.temperature <= 0.0:
             raise ValueError(f"temperature must be positive, got {self.temperature}")
 

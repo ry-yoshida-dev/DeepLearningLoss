@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 
 import torch
+from parameter_validator import ParameterValidator
 from torch import Tensor
 
 from ...loss import Loss
@@ -30,6 +31,7 @@ class LatentKLDivergenceLoss(Loss):
     free_bits: float = 0.0
 
     def __post_init__(self) -> None:
+        ParameterValidator.require_finite_numbers(free_bits=self.free_bits)
         if self.free_bits < 0.0:
             raise ValueError(f"free_bits must be non-negative, got {self.free_bits}")
 

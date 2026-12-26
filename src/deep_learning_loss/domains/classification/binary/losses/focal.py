@@ -3,6 +3,7 @@ from typing import override
 
 import torch
 import torch.nn.functional as functional
+from parameter_validator import ParameterValidator
 from torch import Tensor
 
 from ..loss import BinaryClassificationLoss
@@ -34,6 +35,9 @@ class BinaryFocalLoss(BinaryClassificationLoss, method=BinaryClassificationLossM
     alpha: float | None = 0.25
 
     def __post_init__(self) -> None:
+        ParameterValidator.require_finite_numbers(gamma=self.gamma)
+        if self.alpha is not None:
+            ParameterValidator.require_finite_numbers(alpha=self.alpha)
         if self.gamma < 0.0:
             raise ValueError(f"gamma must be non-negative, got {self.gamma}")
         if self.alpha is not None and not 0.0 <= self.alpha <= 1.0:

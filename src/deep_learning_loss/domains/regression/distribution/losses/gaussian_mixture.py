@@ -4,6 +4,7 @@ from typing import override
 
 import torch
 import torch.nn.functional as functional
+from parameter_validator import ParameterValidator
 from torch import Tensor
 
 from ..loss import DistributionLoss
@@ -39,6 +40,8 @@ class GaussianMixtureNLLLoss(DistributionLoss, method=DistributionLossMethod.GAU
     minimum_scale: float = 1e-6
 
     def __post_init__(self) -> None:
+        ParameterValidator.require_integers(components=self.components)
+        ParameterValidator.require_finite_numbers(minimum_scale=self.minimum_scale)
         if self.components < 1:
             raise ValueError(f"components must be at least 1, got {self.components}")
         if self.minimum_scale <= 0.0:
