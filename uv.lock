@@ -7,7 +7,7 @@ resolution-markers = [
 ]
 
 [options]
-exclude-newer = "2026-12-19T22:53:08.674872Z"
+exclude-newer = "2026-12-19T22:53:09.500944Z"
 exclude-newer-span = "P7D"
 
 [options.exclude-newer-package]
@@ -190,7 +190,7 @@ wheels = [
 
 [[package]]
 name = "deep-learning-loss"
-version = "0.0.1"
+version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "dataclass-initializer" },
