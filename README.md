@@ -17,7 +17,7 @@ DeepLearningLoss provides typed PyTorch loss functions, validated at constructio
 ## Installation
 
 ```bash
-pip install deep-learning-loss --extra-index-url https://ry-yoshida-dev.github.io/python-index/simple/
+uv pip install deep-learning-loss --extra-index-url https://ry-yoshida-dev.github.io/python-index/simple/
 ```
 
 ## Usage
